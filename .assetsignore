@@ -1,0 +1,7 @@
+src
+wrangler.jsonc
+.pages.yml
+README.txt
+.git
+node_modules
+.wrangler
