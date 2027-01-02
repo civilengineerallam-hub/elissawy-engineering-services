@@ -1,7 +1,8 @@
 {
   "name": "elissawy",
-  "compatibility_date": "2027-01-01",
-  "assets": {
-    "directory": "."
-  }
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "REQUESTS", "class_name": "Requests" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Requests"] }]
 }

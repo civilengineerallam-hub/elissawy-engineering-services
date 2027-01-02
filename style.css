@@ -54,3 +54,5 @@ footer{padding-bottom:140px}
 .spec i{font-style:normal;font-size:30px;color:var(--gold)}
 .spec:hover,.spec:hover i{background:var(--gold);color:var(--navy)}
 @media(max-width:900px){.specs{grid-template-columns:repeat(2,1fr)}.spec{min-height:92px;font-size:13px}.spec:last-child{grid-column:1/-1}}
+.shot{margin:0}.shot figcaption{padding:8px;font-size:14px}
+.posts iframe{width:100%;aspect-ratio:16/9;border:0}

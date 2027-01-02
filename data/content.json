@@ -1,0 +1,113 @@
+{
+ "articles": [],
+ "projects": [],
+ "photos": [
+  {
+   "image": "assets/photos/g07.jpg",
+   "tab": "dome",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g01.jpg",
+   "tab": "dome",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g00.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g10.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g19.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g09.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g12.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g17.jpg",
+   "tab": "steel",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g04.jpg",
+   "tab": "pour",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g14.jpg",
+   "tab": "pour",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g15.jpg",
+   "tab": "super",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g13.jpg",
+   "tab": "super",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g11.jpg",
+   "tab": "super",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g16.jpg",
+   "tab": "super",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g18.jpg",
+   "tab": "super",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g03.jpg",
+   "tab": "team",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g06.jpg",
+   "tab": "team",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g05.jpg",
+   "tab": "team",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/g02.jpg",
+   "tab": "team",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/site-hero.jpg",
+   "tab": "team",
+   "caption": ""
+  },
+  {
+   "image": "assets/photos/site-3.jpg",
+   "tab": "team",
+   "caption": ""
+  }
+ ],
+ "videos": [],
+ "files": []
+}

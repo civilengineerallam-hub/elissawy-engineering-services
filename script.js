@@ -2,16 +2,43 @@ const $=id=>document.getElementById(id);
 const langBtn=$('lang'),nav=$('nav'),menu=$('menu'),viewer=$('viewer');
 let current='en';
 const MAIN=NUMBERS.ibrahim||NUMBERS.mohamed;
+let DATA={};
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+function section(sec,list,items,make){
+  $(sec).hidden=!items.length;$(list).replaceChildren(...items.map(make));
+}
+function post(it){
+  const c=el('article');
+  if(it.image)c.append(el('img',{src:it.image,alt:''}));
+  c.append(el('h3',{textContent:it.title||''}),el('p',{textContent:it.text||''}));
+  return c;
+}
+function video(it){
+  const c=el('article'),id=(String(it.url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
+  c.append(el('h3',{textContent:it.title||''}));
+  if(id){const f=el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+id,title:it.title||'video',allowFullscreen:true});c.append(f)}
+  return c;
+}
+function doc(it){
+  const c=el('article');
+  c.append(el('h3',{textContent:it.title||''}),el('a',{href:it.file,target:'_blank',textContent:current==='ar'?'فتح الملف':'Open file'}));
+  return c;
+}
+function showTab(){
+  const t=document.querySelector('.tabs [aria-pressed=true]').dataset.tab;
+  $('gallery').replaceChildren(...(DATA.photos||[]).filter(p=>p.tab===t&&p.image).map(p=>{
+    const fig=el('figure',{className:'shot'});
+    fig.append(el('img',{src:p.image,alt:p.caption||'',loading:'lazy',tabIndex:0}));
+    if(p.caption)fig.append(el('figcaption',{textContent:p.caption}));
+    return fig;
+  }));
+}
 function renderPosts(){
-  [['articles','articleList',ARTICLES],['work','workList',PROJECTS]].forEach(([sec,list,items])=>{
-    $(sec).hidden=!items.length;
-    $(list).replaceChildren(...items.map(it=>{
-      const card=document.createElement('article');
-      if(it.image){const i=document.createElement('img');i.src=it.image;i.alt='';card.append(i)}
-      [['h3',it.title],['p',it.text]].forEach(([tag,v])=>{const el=document.createElement(tag);el.textContent=v[current]||v.ar;card.append(el)});
-      return card;
-    }));
-  });
+  section('articles','articleList',DATA.articles||[],post);
+  section('work','workList',DATA.projects||[],post);
+  section('videos','videoList',DATA.videos||[],video);
+  section('files','fileList',(DATA.files||[]).filter(f=>f.file),doc);
+  showTab();
 }
 function setLang(lang){
   current=lang;
@@ -39,11 +66,17 @@ document.querySelectorAll('.project-card').forEach(card=>card.addEventListener('
 }));
 viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.closest('button'))viewer.close()});
 $('year').textContent=new Date().getFullYear();
-$('quoteForm').addEventListener('submit',e=>{
+$('quoteForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const f=new FormData(e.target);
-  const msg=`New project inquiry - ELISSAWY ENGINEERING SERVICES\nName: ${f.get('name')}\nCompany: ${f.get('company')||'-'}\nEmail / Phone: ${f.get('contact')}\nService: ${f.get('service')}\nDetails: ${f.get('details')||'-'}`;
-  window.open(`https://wa.me/${MAIN}?text=${encodeURIComponent(msg)}`,'_blank');
+  const form=e.target,btn=form.querySelector('[type=submit]')||form.querySelector('button'),out=$('formStatus');
+  const say=(ar,en)=>out.textContent=current==='ar'?ar:en;
+  btn.disabled=true;say('جاري الإرسال...','Sending...');
+  try{
+    const r=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    if(!r.ok)throw 0;
+    form.reset();say('وصلنا طلبك، وهنتواصل معاك.','We received your request and will contact you.');
+  }catch(err){say('الطلب ما اتبعتش. كلمنا على واتساب من الزرار تحت.','Not sent. Please contact us on WhatsApp.')}
+  btn.disabled=false;
 });
 [['wa1',NUMBERS.ibrahim],['wa2',NUMBERS.mohamed]].forEach(([id,n])=>{
   const a=$(id);
@@ -54,8 +87,9 @@ renderPosts();
 [['.wa-boss',NUMBERS.ibrahim],['.wa-tech',NUMBERS.mohamed]].forEach(([c,n])=>document.querySelector(c).href='https://wa.me/'+n);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.shot').forEach(x=>x.hidden=x.dataset.tab!==b.dataset.tab);
+  showTab();
 }));
-document.querySelectorAll('.shot img').forEach(i=>i.parentElement.addEventListener('click',()=>{
-  const v=viewer.querySelector('img');v.src=i.src;v.alt=i.alt;viewer.showModal();
-}));
+const zoom=e=>{if(e.target.matches('.shot img')){viewer.querySelector('img').src=e.target.src;viewer.showModal()}};
+$('gallery').addEventListener('click',zoom);
+$('gallery').addEventListener('keydown',e=>{if(e.key==='Enter')zoom(e)});
+fetch('data/content.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DATA=d;renderPosts()});

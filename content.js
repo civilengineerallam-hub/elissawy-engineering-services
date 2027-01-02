@@ -6,12 +6,3 @@ const NUMBERS = {
   mohamed: "201027642401",
 };
 
-// لإضافة مقال: انسخ السطر التالي بين القوسين واشيل // من أوله
-const ARTICLES = [
-  // { title:{ar:"عنوان المقال", en:"Title"}, text:{ar:"نص المقال", en:"Text"}, image:"" },
-];
-
-// لإضافة مشروع: حط الصورة في فولدر assets واكتب مسارها
-const PROJECTS = [
-  // { title:{ar:"اسم المشروع", en:"Project"}, text:{ar:"وصف مختصر", en:"Description"}, image:"assets/photo1.jpg" },
-];
