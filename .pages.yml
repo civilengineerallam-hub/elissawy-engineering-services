@@ -1,0 +1,64 @@
+media:
+  - name: images
+    label: الصور
+    input: assets/photos
+    output: assets/photos
+    categories: [image]
+  - name: docs
+    label: الملفات
+    input: assets/files
+    output: assets/files
+    categories: [document]
+content:
+  - name: content
+    label: محتوى الموقع
+    type: file
+    path: data/content.json
+    fields:
+      - name: articles
+        label: المقالات
+        type: object
+        list: true
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: text, label: النص, type: text }
+          - { name: image, label: صورة, type: image, options: { media: images } }
+      - name: projects
+        label: المشروعات
+        type: object
+        list: true
+        fields:
+          - { name: title, label: اسم المشروع, type: string }
+          - { name: text, label: الوصف, type: text }
+          - { name: image, label: صورة, type: image, options: { media: images } }
+      - name: photos
+        label: الصور
+        type: object
+        list: true
+        fields:
+          - { name: image, label: الصورة, type: image, options: { media: images } }
+          - name: tab
+            label: التبويب
+            type: select
+            options:
+              values:
+                - { value: dome, label: القبة والخزانات }
+                - { value: steel, label: الأساسات والتسليح }
+                - { value: pour, label: صب الخرسانة }
+                - { value: super, label: الإشراف والمراجعة }
+                - { value: team, label: الفريق والاختبارات }
+          - { name: caption, label: وصف مختصر, type: string }
+      - name: videos
+        label: الفيديوهات
+        type: object
+        list: true
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: url, label: رابط يوتيوب, type: string }
+      - name: files
+        label: الملفات
+        type: object
+        list: true
+        fields:
+          - { name: title, label: اسم الملف, type: string }
+          - { name: file, label: الملف, type: file, options: { media: docs } }
